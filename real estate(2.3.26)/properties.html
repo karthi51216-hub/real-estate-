@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Properties | FindHome</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root{
+  --bg:#eef1f4;
+  --bar:#e9edf2;
+  --text:#111827;
+  --muted:#6b7280;
+  --line:#d8dde6;
+
+  --blue:#2b66d8;
+  --blue2:#2257bf;
+
+  --footer:#cfd8ee;
+  --shadow: 0 10px 26px rgba(17,24,39,.08);
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.container{ width:min(1100px,92%); margin:0 auto; }
+
+/* Navbar */
+.topbar{ background:var(--bar); border-bottom:1px solid var(--line); }
+.nav{
+  height:54px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:14px;
+}
+.logo{
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none; color:var(--text); font-weight:700;
+}
+.logo-dot{ width:10px;height:10px;border-radius:999px;background:var(--text); }
+.logo-text{ font-size:14px; }
+
+.navlinks{ display:flex; gap:18px; align-items:center; }
+.link{
+  text-decoration:none;
+  color:#1f2937;
+  font-size:12px;
+  font-weight:500;
+  padding:6px 6px;
+  border-radius:8px;
+}
+.link:hover{ background:rgba(17,24,39,.06); }
+.link.active{ color:var(--blue); font-weight:700; }
+
+.btn-primary{
+  background:var(--blue);
+  border:0;
+  color:#fff;
+  font-weight:700;
+  font-size:12px;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.btn-primary:hover{ background:var(--blue2); }
+
+/* Page */
+.page{ padding:26px 0 40px; }
+.title{
+  margin: 8px 0 14px;
+  font-size: 22px;
+  letter-spacing:-0.3px;
+}
+
+/* Filters */
+.filters{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.sel{
+  border:1px solid var(--line);
+  background:#fff;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  outline:none;
+  box-shadow: 0 2px 0 rgba(17,24,39,.04);
+}
+.sel:focus{
+  border-color: rgba(43,102,216,.55);
+  box-shadow: 0 0 0 3px rgba(43,102,216,.12);
+}
+
+/* Cards */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.card{
+  background:#fff;
+  border:1.5px solid rgba(17,24,39,.35);
+  border-radius:8px;
+  overflow:hidden;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.card:hover{ transform: translateY(-1px); box-shadow: var(--shadow); }
+
+.thumb{
+  height: 110px;
+  background:#cbd5e1;
+}
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.body{ padding: 8px 8px 10px; }
+.price{
+  margin:0 0 4px;
+  font-size: 12px;
+  font-weight: 900;
+}
+.meta{
+  margin:0;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* Pagination */
+.pager{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap: 12px;
+  margin: 24px 0 0;
+}
+.pg{
+  width: 28px; height: 28px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  cursor:pointer;
+}
+.pg:disabled{ opacity:.35; cursor:not-allowed; }
+.nums{ display:flex; gap: 18px; }
+.pn{
+  width: 24px; height: 24px;
+  display:grid; place-items:center;
+  border-radius:999px;
+  font-size:11px;
+  cursor:pointer;
+  user-select:none;
+}
+
+/* Footer */
+.footer{
+  margin-top:18px;
+  background:var(--footer);
+  border-top:1px solid rgba(17,24,39,.12);
+  padding:18px 0 22px;
+}
+.footer-top{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+  padding: 6px 0 10px;
+}
+.footlink{
+  text-decoration:none;
+  color:#111827;
+  font-size:12px;
+  opacity:.85;
+}
+.footlink:hover{ opacity:1; text-decoration:underline; }
+
+.footer-mid{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  padding: 6px 0 6px;
+}
+.iconbtn{
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(17,24,39,.18);
+  background: rgba(255,255,255,.65);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  color:#111827;
+}
+.iconbtn:hover{ background:#fff; }
+
+.footer-bottom{
+  text-align:center;
+  padding-top: 6px;
+  font-size: 12px;
+  color:#111827;
+  opacity: .85;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px){
+  .grid{ grid-template-columns: 1fr; }
+  .btn-primary{ display:none; }
+  .navlinks{ display:block; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <span class="logo-dot"></span>
+        <span class="logo-text">FindHome</span>
+      </a>
+
+      <nav class="navlinks">
+        <a href="index.html" class="link">Home</a>
+        <a href="properties.html" class="link active">Properties</a>
+        <a href="buy.html" class="link">Buy</a>
+        <a href="rent.html" class="link">Rent</a>
+        <a href="agent.html" class="link">Agent</a>
+        <a href="about.html" class="link">About</a>
+        <a href="contact.html" class="link">Contact</a>
+      </nav>
+
+      <a href="street.html"><button class="btn-primary">View Properties</button></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <h1 class="title">Properties for Sale</h1>
+
+      <!-- Filters -->
+      <div class="filters">
+        <select id="locSelect" class="sel">
+          <option value="all">Location</option>
+          <option value="Downtown">Downtown</option>
+          <option value="Lakeside">Lakeside</option>
+          <option value="Green Meadows">Green Meadows</option>
+          <option value="Willow Creek">Willow Creek</option>
+        </select>
+
+        <select id="priceSelect" class="sel">
+          <option value="all">Price range</option>
+          <option value="0-700000">0 - 700k</option>
+          <option value="700000-900000">700k - 900k</option>
+          <option value="900000-1200000">900k - 1.2M</option>
+          <option value="1200000-99999999">1.2M+</option>
+        </select>
+
+        <select id="typeSelect" class="sel">
+          <option value="all">Property type</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Condo">Condo</option>
+          <option value="House">House</option>
+          <option value="Villa">Villa</option>
+        </select>
+
+        <select id="bedSelect" class="sel">
+          <option value="all">Bedrooms</option>
+          <option value="1">1+</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+        </select>
+
+        <select id="sortSelect" class="sel">
+          <option value="newest" selected>Sort: Newest</option>
+          <option value="priceLow">Price: Low to High</option>
+          <option value="priceHigh">Price: High to Low</option>
+        </select>
+      </div>
+
+      <!-- Cards -->
+      <section class="grid" id="cardsGrid"></section>
+
+      <!-- Pagination -->
+      <div class="pager">
+        <button class="pg" id="prevBtn" aria-label="Previous page">‹</button>
+        <div class="nums" id="pageNums">1</div>
+        <div class="nums" id="pageNums">2</div>
+        <div class="nums" id="pageNums">3</div>
+        <div class="nums" id="pageNums">4</div>
+        <div class="nums" id="pageNums">5</div>
+        <button class="pg" id="nextBtn" aria-label="Next page">›</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-top">
+      <a href="#" class="footlink">About Us</a>
+      <a href="#" class="footlink">Careers</a>
+      <a href="#" class="footlink">Terms of Service</a>
+      <a href="#" class="footlink">Privacy Policy</a>
+    </div>
+
+    <div class="container footer-mid">
+      <button class="iconbtn" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M18.9 2H22l-6.8 7.8L23 22h-6.8l-5.3-6.8L4.9 22H1.8l7.3-8.4L1 2h6.9l4.8 6.2L18.9 2zm-1.2 18h1.9L7.7 3.9H5.6L17.7 20z"/>
+        </svg>
+      </button>
+      <button class="iconbtn" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.2-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3H10v8h3.5z"/>
+        </svg>
+      </button>
+      <button class="iconbtn" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4.8A5.2 5.2 0 1 1 6.8 14 5.2 5.2 0 0 1 12 8.8zm0 2A3.2 3.2 0 1 0 15.2 14 3.2 0 0 0 12 10.8zM17.8 6.2a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2023 FindHome. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script >
+// ✅ Put your images in assets folder:
+// assets/p1.jpg ... assets/p8.jpg
+const DATA = [
+  { id:1, price:675000, beds:2, baths:2, sqft:1200, type:"Apartment", location:"Downtown", img:"Images/Depth 7, Frame 6.jpg", newest:8 },
+  { id:2, price:850000, beds:3, baths:2, sqft:1800, type:"House", location:"Willow Creek", img:"Images/Depth 7, Frame 7.jpg", newest:7 },
+  { id:3, price:1200000, beds:4, baths:3, sqft:2500, type:"Villa", location:"Green Meadows", img:"Images/Depth 7, Frame 8.jpg", newest:6 },
+  { id:4, price:950000, beds:3, baths:2, sqft:2000, type:"House", location:"Lakeside", img:"Images/Depth 7, Frame 9.jpg", newest:5 },
+  { id:5, price:1100000, beds:4, baths:3, sqft:2800, type:"House", location:"Willow Creek", img:"Images/Depth 7, Frame 10.jpg", newest:4 },
+  { id:6, price:725000, beds:2, baths:2, sqft:1300, type:"Condo", location:"Downtown", img:"Images/Depth 7, Frame 11.jpg", newest:3 },
+  { id:7, price:675000, beds:2, baths:2, sqft:1200, type:"Apartment", location:"Downtown", img:"Images/Depth 7, Frame 6.jpg", newest:2 },
+  { id:8, price:850000, beds:3, baths:2, sqft:1800, type:"House", location:"Willow Creek", img:"Images/Depth 7, Frame 7.jpg", newest:1 },
+];
+
+const cardsGrid = document.getElementById("cardsGrid");
+
+const locSelect = document.getElementById("locSelect");
+const priceSelect = document.getElementById("priceSelect");
+const typeSelect = document.getElementById("typeSelect");
+const bedSelect = document.getElementById("bedSelect");
+const sortSelect = document.getElementById("sortSelect");
+
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+
+let currentPage = 1;
+const perPage = 8;
+
+function inPriceRange(v){
+  const s = priceSelect.value;
+  if(s === "all") return true;
+  const [a,b] = s.split("-").map(Number);
+  return v >= a && v <= b;
+}
+
+function getFiltered(){
+  return DATA.filter(p => {
+    const okLoc = (locSelect.value === "all") ? true : p.location === locSelect.value;
+    const okType = (typeSelect.value === "all") ? true : p.type === typeSelect.value;
+    const okBed = (bedSelect.value === "all") ? true : p.beds >= Number(bedSelect.value);
+    const okPrice = inPriceRange(p.price);
+    return okLoc && okType && okBed && okPrice;
+  });
+}
+
+function sortList(list){
+  const s = sortSelect.value;
+  const arr = [...list];
+  if(s === "newest") arr.sort((a,b) => b.newest - a.newest);
+  if(s === "priceLow") arr.sort((a,b) => a.price - b.price);
+  if(s === "priceHigh") arr.sort((a,b) => b.price - a.price);
+  return arr;
+}
+
+function renderCards(list){
+  cardsGrid.innerHTML = "";
+
+  if(list.length === 0){
+    cardsGrid.innerHTML = `<p style="grid-column:1/-1;color:#6b7280;font-size:12px;">No properties found.</p>`;
+    return;
+  }
+
+  list.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="thumb">
+        <img src="${p.img}" alt="property"
+          onerror="this.style.display='none'; this.parentElement.style.background='#cbd5e1';">
+      </div>
+      <div class="body">
+        <p class="price">$${p.price.toLocaleString()}</p>
+        <p class="meta">${p.beds} beds • ${p.baths} baths • ${p.sqft.toLocaleString()} sq ft</p>
+      </div>
+    `;
+
+    // ✅ card click -> property details page
+    card.addEventListener("click", () => {
+      window.location.href = "street.html";
+    });
+
+    cardsGrid.appendChild(card);
+  });
+}
+
+function renderPagination(total){
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
+  if(currentPage > totalPages) currentPage = totalPages;
+
+  prevBtn.disabled = currentPage === 1;
+  nextBtn.disabled = currentPage === totalPages;
+
+  pageNums.innerHTML = "";
+  for(let p=1; p<=totalPages; p++){
+    const n = document.createElement("div");
+    n.className = "pn" + (p === currentPage ? " active" : "");
+    n.textContent = p;
+    n.onclick = () => { currentPage = p; update(); window.scrollTo({top:0,behavior:"smooth"}); };
+    pageNums.appendChild(n);
+  }
+}
+
+function update(){
+  const filtered = sortList(getFiltered());
+  const start = (currentPage - 1) * perPage;
+  const pageItems = filtered.slice(start, start + perPage);
+
+  renderCards(pageItems);
+  renderPagination(filtered.length);
+}
+
+[locSelect, priceSelect, typeSelect, bedSelect, sortSelect].forEach(el => {
+  el.addEventListener("change", () => {
+    currentPage = 1;
+    update();
+  });
+});
+
+prevBtn.addEventListener("click", ()=>{ currentPage--; update(); });
+nextBtn.addEventListener("click", ()=>{ currentPage++; update(); });
+
+update();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agent | FindHome</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root{
+  --bg:#eef1f4;
+  --bar:#e9edf2;
+  --text:#111827;
+  --muted:#6b7280;
+  --line:#d8dde6;
+
+  --blue:#2b66d8;
+  --blue2:#2257bf;
+
+  --footer:#cfd8ee;
+  --shadow: 0 10px 26px rgba(17,24,39,.08);
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.container{ width:min(1100px,92%); margin:0 auto; }
+
+/* Navbar */
+.topbar{ background:var(--bar); border-bottom:1px solid var(--line); }
+.nav{
+  height:54px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:14px;
+}
+.logo{
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none; color:var(--text); font-weight:700;
+  cursor:pointer;
+}
+.logo-dot{ width:10px;height:10px;border-radius:999px;background:var(--text); }
+.logo-text{ font-size:14px; }
+
+.navlinks{ display:flex; gap:18px; align-items:center; }
+.link{
+  text-decoration:none;
+  color:#1f2937;
+  font-size:12px;
+  font-weight:500;
+  padding:6px 6px;
+  border-radius:8px;
+}
+.link:hover{ background:rgba(17,24,39,.06); }
+.link.active{ color:var(--blue); font-weight:700; }
+
+.btn-primary{
+  background:var(--blue);
+  border:0;
+  color:#fff;
+  font-weight:700;
+  font-size:12px;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.btn-primary:hover{ background:var(--blue2); }
+
+/* Page */
+.page{ padding:26px 0 40px; }
+.title{
+  margin: 8px 0 14px;
+  font-size: 26px;
+  letter-spacing:-0.4px;
+}
+
+/* Search */
+.searchWrap{
+  position:relative;
+  width:min(860px,100%);
+  margin-bottom: 14px;
+}
+.searchIcon{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#64748b;
+}
+.search{
+  width:100%;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:6px;
+  padding:11px 12px 11px 36px;
+  font-size:12px;
+  outline:none;
+  box-shadow: 0 2px 0 rgba(17,24,39,.04);
+}
+.search:focus{
+  border-color: rgba(43,102,216,.55);
+  box-shadow: 0 0 0 3px rgba(43,102,216,.12);
+}
+
+.twoCol{
+  display:grid;
+  grid-template-columns: 360px 1fr;
+  gap: 26px;
+  align-items:start;
+}
+
+.sectionTitle{
+  margin: 10px 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.input{
+  width: 280px;
+  max-width: 100%;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:6px;
+  padding: 10px 10px;
+  font-size:12px;
+  outline:none;
+  box-shadow: 0 2px 0 rgba(17,24,39,.04);
+}
+.input:focus{
+  border-color: rgba(43,102,216,.55);
+  box-shadow: 0 0 0 3px rgba(43,102,216,.12);
+}
+
+.detailsCard{
+  margin-top: 16px;
+  width: 280px;
+  max-width: 100%;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background: rgba(255,255,255,.55);
+  padding: 12px;
+}
+.detailsTitle{
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.detailsBody{
+  font-size: 12px;
+  color:#374151;
+  line-height: 1.55;
+}
+.muted{ color: var(--muted); }
+
+/* Agents row */
+.agentsRow{
+  display:flex;
+  gap: 26px;
+  align-items:flex-start;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.agentCard{
+  width: 98px;
+  text-align:center;
+  cursor:pointer;
+  user-select:none;
+}
+.avatar{
+  width: 74px;
+  height: 74px;
+  border-radius: 999px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  margin: 0 auto 8px;
+  background: #e5e7eb;
+  border: 1px solid rgba(17,24,39,.14);
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.agentName{
+  margin:0;
+  font-size: 11px;
+  font-weight: 800;
+}
+.agentMeta{
+  margin: 2px 0 0;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.agentCard.active .avatar{
+  box-shadow: 0 0 0 4px rgba(43,102,216,.14);
+  border-color: rgba(43,102,216,.45);
+}
+
+.results{
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Footer */
+.footer{
+  margin-top:18px;
+  background:var(--footer);
+  border-top:1px solid rgba(17,24,39,.12);
+  padding:18px 0 22px;
+}
+.footer-top{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+  padding: 6px 0 10px;
+}
+.footlink{
+  text-decoration:none;
+  color:#111827;
+  font-size:12px;
+  opacity:.85;
+}
+.footlink:hover{ opacity:1; text-decoration:underline; }
+
+.footer-mid{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  padding: 6px 0 6px;
+}
+.iconbtn{
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(17,24,39,.18);
+  background: rgba(255,255,255,.65);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  color:#111827;
+}
+.iconbtn:hover{ background:#fff; }
+
+.footer-bottom{
+  text-align:center;
+  padding-top: 6px;
+  font-size: 12px;
+  color:#111827;
+  opacity: .85;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .twoCol{ grid-template-columns: 1fr; }
+  .btn-primary{ display:block; }
+ 
+}
+</style>
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <span class="logo-dot"></span>
+        <span class="logo-text">FindHome</span>
+      </a>
+
+      <nav class="navlinks">
+        <a href="index.html" class="link">Home</a>
+        <a href="properties.html" class="link">Properties</a>
+        <a href="buy.html" class="link">Buy</a>
+        <a href="rent.html" class="link">Rent</a>
+        <a href="agent.html" class="link active">Agent</a>
+        <a href="about.html" class="link">About</a>
+        <a href="contact.html" class="link">Contact</a>
+      </nav>
+
+      <a href="street.html"><button class="btn-primary">View Properties</button></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+
+      <h1 class="title">Find an agent</h1>
+
+      <!-- Top search -->
+      <div class="searchWrap">
+        <span class="searchIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M10 2a8 8 0 105.29 14l4.7 4.7 1.41-1.41-4.7-4.7A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/>
+          </svg>
+        </span>
+        <input id="globalSearch" class="search" type="text"
+          placeholder="City, neighborhood, address, agent name" />
+      </div>
+
+      <div class="twoCol">
+        <!-- Left -->
+        <section>
+          <h3 class="sectionTitle">Find an agent by name</h3>
+          <input id="agentName" class="input" type="text" placeholder="Agent name" />
+
+          <h3 class="sectionTitle" style="margin-top:18px;">Browse agents by location</h3>
+
+          <select id="stateSelect" class="input">
+            <option value="">Select state</option>
+            <option>Tamil Nadu</option>
+            <option>Karnataka</option>
+            <option>Kerala</option>
+            <option>Telangana</option>
+            <option>Maharashtra</option>
+          </select>
+
+          <select id="countrySelect" class="input" style="margin-top:10px;">
+            <option value="">Select Country</option>
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>Canada</option>
+          </select>
+
+          <!-- Selected agent details -->
+          <div class="detailsCard" id="detailsCard">
+            <div class="detailsTitle">Selected agent</div>
+            <div class="detailsBody" id="detailsBody">
+              <span class="muted">Search or click an agent card to see details.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right -->
+        <section>
+          <h3 class="sectionTitle">Featured agents</h3>
+          <div class="agentsRow" id="agentsRow">
+            <!-- Cards JS render -->
+          </div>
+
+          <div class="results" id="resultsInfo"></div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-top">
+      <a href="#" class="footlink">About Us</a>
+      <a href="#" class="footlink">Careers</a>
+      <a href="#" class="footlink">Terms of Service</a>
+      <a href="#" class="footlink">Privacy Policy</a>
+    </div>
+
+    <div class="container footer-mid">
+      <button class="iconbtn" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M18.9 2H22l-6.8 7.8L23 22h-6.8l-5.3-6.8L4.9 22H1.8l7.3-8.4L1 2h6.9l4.8 6.2L18.9 2zm-1.2 18h1.9L7.7 3.9H5.6L17.7 20z"/>
+        </svg>
+      </button>
+      <button class="iconbtn" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.2-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3H10v8h3.5z"/>
+        </svg>
+      </button>
+      <button class="iconbtn" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4.8A5.2 5.2 0 1 1 6.8 14 5.2 5.2 0 0 1 12 8.8zm0 2A3.2 3.2 0 1 0 15.2 14 3.2 3.2 0 0 0 12 10.8zM17.8 6.2a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2023 FindHome. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+
+// ✅ You will add images later in assets folder
+// Example: assets/agent1.jpg, agent2.jpg ...
+const AGENTS = [
+  { id:1, name:"Ethan Carter", years:10, city:"Chennai", state:"Tamil Nadu", country:"India", phone:"+91 98765 43210", email:"ethan@findhome.com", img:"images/agent1.jpg", bg:"#e5e7eb" },
+  { id:2, name:"Sophia Bennett", years:8,  city:"Bengaluru", state:"Karnataka", country:"India", phone:"+91 91234 56789", email:"sophia@findhome.com", img:"images/agent2.jpg", bg:"#f7c3a6" },
+  { id:3, name:"Liam Harper", years:12, city:"Kochi", state:"Kerala", country:"India", phone:"+91 99887 76655", email:"liam@findhome.com", img:"images/agent3.jpg", bg:"#f6e5c7" },
+  { id:4, name:"Olivia Hayes", years:6,  city:"Hyderabad", state:"Telangana", country:"India", phone:"+91 90909 80808", email:"olivia@findhome.com", img:"images/agent4.jpg", bg:"#f6b9a9" },
+  { id:5, name:"Noah Foster", years:9,  city:"Mumbai", state:"Maharashtra", country:"India", phone:"+91 90000 12345", email:"noah@findhome.com", img:"images/agent5.jpg", bg:"#f1e3cf" },
+  { id:6, name:"Ava Morgan", years:7,  city:"Coimbatore", state:"Tamil Nadu", country:"India", phone:"+91 95555 44433", email:"ava@findhome.com", img:"images/agent6.jpg", bg:"#e6eaf0" },
+];
+
+const globalSearch = document.getElementById("globalSearch");
+const agentName = document.getElementById("agentName");
+const stateSelect = document.getElementById("stateSelect");
+const countrySelect = document.getElementById("countrySelect");
+
+const agentsRow = document.getElementById("agentsRow");
+const resultsInfo = document.getElementById("resultsInfo");
+const detailsBody = document.getElementById("detailsBody");
+
+let selectedId = null;
+let autofilledOnce = false;
+
+function norm(s){ return (s || "").toLowerCase().trim(); }
+
+function renderAgents(list){
+  agentsRow.innerHTML = "";
+
+  list.forEach(a => {
+    const card = document.createElement("div");
+    card.className = "agentCard" + (a.id === selectedId ? " active" : "");
+    card.setAttribute("data-id", a.id);
+
+    // if image missing, fallback to colored circle with initials
+    const initials = a.name.split(" ").map(x => x[0]).slice(0,2).join("");
+
+    card.innerHTML = `
+      <div class="avatar" style="background:${a.bg}">
+        <img src="${a.img}" alt="${a.name}" onerror="this.remove(); this.parentElement.textContent='${initials}'; this.parentElement.style.fontWeight='800'; this.parentElement.style.color='#111827';">
+      </div>
+      <p class="agentName">${a.name}</p>
+      <p class="agentMeta">${a.years} years of experience</p>
+    `;
+
+    card.addEventListener("click", () => selectAgent(a.id));
+    agentsRow.appendChild(card);
+  });
+
+  resultsInfo.textContent = `Showing ${list.length} agent(s).`;
+}
+
+function selectAgent(id){
+  selectedId = id;
+  const a = AGENTS.find(x => x.id === id);
+
+  // fill inputs (auto fill)
+  agentName.value = a.name;
+  stateSelect.value = a.state;
+  countrySelect.value = a.country;
+
+  // show details
+  detailsBody.innerHTML = `
+    <div><strong>Name:</strong> ${a.name}</div>
+    <div><strong>Experience:</strong> ${a.years} years</div>
+    <div><strong>Location:</strong> ${a.city}, ${a.state}, ${a.country}</div>
+    <div><strong>Phone:</strong> ${a.phone}</div>
+    <div><strong>Email:</strong> ${a.email}</div>
+  `;
+
+  applySearch(); // re-render to show active border
+}
+
+function applySearch(){
+  const q = norm(globalSearch.value || agentName.value);
+
+  const filtered = AGENTS.filter(a => {
+    if(!q) return true;
+    return (
+      norm(a.name).includes(q) ||
+      norm(a.city).includes(q) ||
+      norm(a.state).includes(q) ||
+      norm(a.country).includes(q)
+    );
+  });
+
+  renderAgents(filtered);
+
+  // if selected agent is not in filtered list, clear active highlight
+  const stillExists = filtered.some(x => x.id === selectedId);
+  if(!stillExists) selectedId = null;
+}
+
+function autoFillInputsOnce(){
+  if(autofilledOnce) return;
+  // auto fill first agent as demo
+  selectAgent(AGENTS[0].id);
+  autofilledOnce = true;
+}
+
+// Events
+globalSearch.addEventListener("input", applySearch);
+agentName.addEventListener("input", applySearch);
+
+// click/focus auto fill
+agentName.addEventListener("focus", autoFillInputsOnce);
+agentName.addEventListener("click", autoFillInputsOnce);
+
+// dropdown change -> show matching agents by location
+stateSelect.addEventListener("change", () => {
+  const st = stateSelect.value;
+  const ct = countrySelect.value;
+
+  const filtered = AGENTS.filter(a => {
+    const okState = st ? a.state === st : true;
+    const okCountry = ct ? a.country === ct : true;
+    return okState && okCountry;
+  });
+
+  selectedId = null;
+  renderAgents(filtered);
+  resultsInfo.textContent = st || ct ? `Filtered by location.` : `Showing ${filtered.length} agent(s).`;
+});
+
+countrySelect.addEventListener("change", () => stateSelect.dispatchEvent(new Event("change")));
+
+// init
+renderAgents(AGENTS);
+resultsInfo.textContent = `Showing ${AGENTS.length} agent(s).`;
+  </script>
+</body>
+</html>

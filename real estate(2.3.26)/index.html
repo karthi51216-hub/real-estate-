@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home | FindHome</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+ <style>
+  :root{
+  --bg:#eef1f4;
+  --bar:#e9edf2;
+  --text:#111827;
+  --muted:#6b7280;
+  --line:#d8dde6;
+  --blue:#2b66d8;
+  --blue2:#2257bf;
+  --footer:#cfd8ee;
+  --shadow: 0 10px 26px rgba(17,24,39,.08);
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.container{ width:min(1100px,92%); margin:0 auto; }
+
+/* Navbar */
+.topbar{ background:var(--bar); border-bottom:1px solid var(--line); }
+.nav{
+  height:54px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:14px;
+}
+.logo{
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none; color:var(--text); font-weight:800;
+}
+.logo-dot{ width:10px;height:10px;border-radius:999px;background:var(--text); }
+.logo-text{ font-size:14px; }
+
+.navlinks{ display:flex; gap:18px; align-items:center; }
+.link{
+  text-decoration:none;
+  color:#1f2937;
+  font-size:12px;
+  font-weight:500;
+  padding:6px 6px;
+  border-radius:8px;
+}
+.link:hover{ background:rgba(17,24,39,.06); }
+.link.active{ color:var(--blue); font-weight:800; }
+
+.btn-primary{
+  background:var(--blue);
+  border:0;
+  color:#fff;
+  font-weight:800;
+  font-size:12px;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.btn-primary:hover{ background:var(--blue2); }
+
+/* Page */
+.page{ padding:18px 0 40px; }
+
+/* Hero */
+.hero{
+  position:relative;
+  height: 240px;
+  border-radius: 10px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#cbd5e1;
+}
+.heroImg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter: brightness(.95);
+}
+.hero.heroFallback{
+  background: linear-gradient(90deg, #a8bfd6, #d7c6a8);
+}
+.heroContent{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 18px;
+  color:#fff;
+  text-shadow: 0 8px 18px rgba(0,0,0,.35);
+}
+.heroContent h1{
+  margin:0 0 6px;
+  font-size: 26px;
+  font-weight: 900;
+}
+.heroContent p{
+  margin:0 0 14px;
+  font-size: 11px;
+  max-width: 560px;
+  color: rgba(255,255,255,.9);
+}
+
+.heroSearch{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background: rgba(255,255,255,.9);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 10px;
+  padding: 8px;
+  width: min(520px, 92%);
+  box-shadow: 0 18px 40px rgba(0,0,0,.18);
+}
+.heroSearch input{
+  border:0;
+  outline:none;
+  flex:1;
+  font-size: 11px;
+  padding: 6px 8px;
+  background: transparent;
+}
+.search-btn{
+  background: var(--blue);
+  color:#fff;
+  border:0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor:pointer;
+}
+.search-btn:hover{ background: var(--blue2); }
+
+/* Blocks */
+.block{ margin-top: 16px; }
+.h2{
+  font-size: 12px;
+  font-weight: 900;
+  margin: 0 0 10px;
+}
+.h3{
+  font-size: 12px;
+  font-weight: 900;
+  margin: 0 0 6px;
+}
+.para{
+  margin:0 0 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Featured */
+.featuredRow{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.fCard{
+  background:#fff;
+  border:1.5px solid rgba(17,24,39,.25);
+  border-radius: 10px;
+  overflow:hidden;
+}
+.fCard img{
+  width:100%;
+  height: 70px;
+  object-fit: cover;
+  display:block;
+}
+.fText{ padding: 8px; }
+.fTitle{ font-size: 11px; font-weight: 900; margin-bottom: 4px; }
+.fMeta{ font-size: 10px; color: var(--muted); }
+
+.first-featured{ cursor:pointer; }
+.first-featured:hover{ box-shadow: var(--shadow); }
+
+/* Buy or Rent */
+.twoCards{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.bigCard{
+  background:#fff;
+  border:1.5px solid rgba(17,24,39,.25);
+  border-radius: 10px;
+  overflow:hidden;
+}
+.bigCard img{
+  width:100%;
+  height: 140px;
+  object-fit: cover;
+  display:block;
+}
+.bigText{ padding: 8px; }
+.bigTitle{ font-size: 12px; font-weight: 900; margin-bottom: 4px; }
+.bigMeta{ font-size: 10px; color: var(--muted); }
+
+/* Info cards */
+.infoRow{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.infoCard{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.infoIcon{ font-size: 16px; margin-bottom: 8px; }
+.infoTitle{ font-size: 11px; font-weight: 900; margin-bottom: 4px; }
+.infoText{ font-size: 10.5px; color: var(--muted); }
+
+/* CTA */
+.cta{
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  text-align:center;
+}
+.cta h3{ margin:0 0 6px; font-size: 12px; font-weight: 900; }
+.cta p{ margin:0 0 12px; font-size: 11px; color: var(--muted); }
+.ctaBtn{
+  display:inline-block;
+  background: var(--blue);
+  color:#fff;
+  text-decoration:none;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+.ctaBtn:hover{ background: var(--blue2); }
+
+/* Footer */
+.footer{
+  margin-top:18px;
+  background:var(--footer);
+  border-top:1px solid rgba(17,24,39,.12);
+  padding:18px 0 22px;
+}
+.footer-top{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+  padding: 6px 0 10px;
+}
+.footlink{
+  text-decoration:none;
+  color:#111827;
+  font-size:12px;
+  opacity:.85;
+}
+.footlink:hover{ opacity:1; text-decoration:underline; }
+
+.footer-mid{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  padding: 6px 0 6px;
+}
+.iconbtn{
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(17,24,39,.18);
+  background: rgba(255,255,255,.65);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  color:#111827;
+}
+.footer-bottom{
+  text-align:center;
+  padding-top: 6px;
+  font-size: 12px;
+  color:#111827;
+  opacity: .85;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .btn-primary{ display:inline-block; padding:8px 10px; font-size:11px; }
+  .navlinks{ display:block; }
+  .featuredRow{ grid-template-columns: 1fr; }
+  .twoCards{ grid-template-columns: 1fr; }
+  .infoRow{ grid-template-columns: 1fr; }
+  .hero{ height: 260px; }
+}
+ </style>
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <span class="logo-dot"></span>
+        <span class="logo-text">FindHome</span>
+      </a>
+
+      <nav class="navlinks">
+        <a href="index.html" class="link active">Home</a>
+        <a href="properties.html" class="link">Properties</a>
+        <a href="buy.html" class="link">Buy</a>
+        <a href="rent.html" class="link">Rent</a>
+        <a href="agent.html" class="link">Agent</a>
+        <a href="about.html" class="link">About</a>
+        <a href="contact.html" class="link">Contact</a>
+      </nav>
+
+      <a href="properties.html"><button class="btn-primary">View Properties</button></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="hero">
+        <img class="heroImg" src="Images/Depth 6, Frame 0.jpg" alt="Hero"
+             onerror="this.style.display='none'; document.querySelector('.hero').classList.add('heroFallback');">
+
+        <div class="heroContent">
+          <h1>Find your dream home</h1>
+          <p>Explore a wide range of properties available for purchase or rent in your desired location.</p>
+
+          <div class="heroSearch">
+            <input type="text" placeholder="Enter an address, neighborhood, city, or ZIP code">
+            <button class="search-btn" type="button">Search</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured -->
+      <section class="block">
+        <h2 class="h2">Featured Properties</h2>
+
+        <div class="featuredRow" id="featuredRow">
+          <!-- first card (click -> street.html) -->
+          <div class="fCard first-featured">
+            <img src="Images/Depth 7, Frame 1.jpg" alt="Luxury Home in the Hills">
+            <div class="fText">
+              <div class="fTitle">Luxury Home in the Hills</div>
+              <div class="fMeta">4 beds • 3 baths • 2,800 sq ft</div>
+            </div>
+          </div>
+
+          <div class="fCard">
+            <img src="Images/Depth 7, Frame 2.jpg" alt="Cozy Apartment in the City">
+            <div class="fText">
+              <div class="fTitle">Cozy Apartment in the City</div>
+              <div class="fMeta">2 beds • 2 baths • 1,200 sq ft</div>
+            </div>
+          </div>
+
+          <div class="fCard">
+            <img src="Images/Depth 7, Frame 3.jpg" alt="Family House with a Garden">
+            <div class="fText">
+              <div class="fTitle">Family House with a Garden</div>
+              <div class="fMeta">3 beds • 2 baths • 1,900 sq ft</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buy or Rent -->
+      <section class="block">
+        <h2 class="h2">Buy or Rent</h2>
+
+        <div class="twoCards">
+          <div class="bigCard">
+            <img src="Images/Depth 7, Frame 1.jpg" alt="Buy">
+            <div class="bigText">
+              <div class="bigTitle">Buy</div>
+              <div class="bigMeta">Find your next home from top listings</div>
+            </div>
+          </div>
+
+          <div class="bigCard">
+            <img src="Images/Depth 7, Frame 5.jpg" alt="Rent">
+            <div class="bigText">
+              <div class="bigTitle">Rent</div>
+              <div class="bigMeta">Discover rental properties in your area</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section class="block">
+        <h2 class="h2">Why Choose Us?</h2>
+      </section>
+
+      <!-- Trusted -->
+      <section class="block">
+        <h3 class="h3">Your Trusted Real Estate Partner</h3>
+        <p class="para">
+          We are committed to providing exceptional service and helping you achieve your real estate goals.
+        </p>
+
+        <div class="infoRow">
+          <div class="infoCard">
+            <div class="infoIcon">🔎</div>
+            <div class="infoTitle">Extensive Property Listings</div>
+            <div class="infoText">Access a wide range of listings to find your perfect match.</div>
+          </div>
+
+          <div class="infoCard">
+            <div class="infoIcon">👥</div>
+            <div class="infoTitle">Expert Guidance</div>
+            <div class="infoText">Our experienced agents support you every step of the way.</div>
+          </div>
+
+          <div class="infoCard">
+            <div class="infoIcon">✅</div>
+            <div class="infoTitle">Trusted by Thousands</div>
+            <div class="infoText">Join many satisfied clients who found their ideal homes with us.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta">
+        <h3>Ready to Find Your Dream Home?</h3>
+        <p>Get in touch with us today to start your property search.</p>
+        <a href="contact.html" class="ctaBtn">Contact Us</a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-top">
+      <a href="#" class="footlink">About Us</a>
+      <a href="#" class="footlink">Careers</a>
+      <a href="#" class="footlink">Terms of Service</a>
+      <a href="#" class="footlink">Privacy Policy</a>
+    </div>
+
+ <div class="container footer-mid">
+      <button class="iconbtn" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M18.9 2H22l-6.8 7.8L23 22h-6.8l-5.3-6.8L4.9 22H1.8l7.3-8.4L1 2h6.9l4.8 6.2L18.9 2zm-1.2 18h1.9L7.7 3.9H5.6L17.7 20z"/>
+        </svg>
+      </button>
+      <button class="iconbtn" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.2-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3H10v8h3.5z"/>
+        </svg>
+      </button>
+      <button class="iconbtn" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4.8A5.2 5.2 0 1 1 6.8 14 5.2 5.2 0 0 1 12 8.8zm0 2A3.2 3.2 0 1 0 15.2 14 3.2 3.2 0 0 0 12 10.8zM17.8 6.2a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2023 FindHome. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  // ✅ Search button -> properties.html
+  const searchBtn = document.querySelector(".search-btn");
+  if (searchBtn) {
+    searchBtn.addEventListener("click", () => {
+      window.location.href = "properties.html";
+    });
+  }
+
+  // ✅ First Featured card -> street.html
+  const firstFeatured = document.querySelector(".first-featured");
+  if (firstFeatured) {
+    firstFeatured.addEventListener("click", () => {
+      window.location.href = "street.html";
+    });
+  }
+});
+  </script>
+</body>
+</html>
