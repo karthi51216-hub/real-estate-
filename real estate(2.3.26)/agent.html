@@ -159,13 +159,7 @@ body{
 .muted{ color: var(--muted); }
 
 /* Agents row */
-.agentsRow{
-  display:flex;
-  gap: 26px;
-  align-items:flex-start;
-  flex-wrap: wrap;
-  padding-top: 6px;
-}
+
 
 .agentCard{
   width: 98px;
@@ -181,8 +175,7 @@ body{
   place-items:center;
   overflow:hidden;
   margin: 0 auto 8px;
-  background: #e5e7eb;
-  border: 1px solid rgba(17,24,39,.14);
+
 }
 .avatar img{
   width:100%;
@@ -345,14 +338,57 @@ body{
         </section>
 
         <!-- Right -->
-        <section>
-          <h3 class="sectionTitle">Featured agents</h3>
-          <div class="agentsRow" id="agentsRow">
-            <!-- Cards JS render -->
-          </div>
+       <div class="agentsRow">
 
-          <div class="results" id="resultsInfo"></div>
-        </section>
+  <div class="agentCard" data-agent="Ethan Carter" data-exp="10" data-state="Tamil Nadu" data-country="India">
+    <div class="avatar" style="background:#e5e7eb;">
+      <img src="Images/agent1.jpg" alt="Ethan Carter">
+    </div>
+    <p class="agentName">Ethan Carter</p>
+    <p class="agentMeta">10 years of experience</p>
+  </div>
+
+  <div class="agentCard" data-agent="Sophia Bennett" data-exp="8" data-state="Karnataka" data-country="India">
+    <div class="avatar" style="background:#f7c3a6;">
+      <img src="Images/agent2.jpg" alt="Sophia Bennett">
+    </div>
+    <p class="agentName">Sophia Bennett</p>
+    <p class="agentMeta">8 years of experience</p>
+  </div>
+
+  <div class="agentCard" data-agent="Liam Harper" data-exp="12" data-state="Kerala" data-country="India">
+    <div class="avatar" style="background:#f6e5c7;">
+      <img src="Images/agent3.jpg" alt="Liam Harper">
+    </div>
+    <p class="agentName">Liam Harper</p>
+    <p class="agentMeta">12 years of experience</p>
+  </div>
+
+  <div class="agentCard" data-agent="Olivia Hayes" data-exp="6" data-state="Telangana" data-country="India">
+    <div class="avatar" style="background:#f6b9a9;">
+      <img src="Images/agent4.jpg" alt="Olivia Hayes">
+    </div>
+    <p class="agentName">Olivia Hayes</p>
+    <p class="agentMeta">6 years of experience</p>
+  </div>
+
+  <div class="agentCard" data-agent="Noah Foster" data-exp="9" data-state="Maharashtra" data-country="India">
+    <div class="avatar" style="background:#f1e3cf;">
+      <img src="Images/agent5.jpg" alt="Noah Foster">
+    </div>
+    <p class="agentName">Noah Foster</p>
+    <p class="agentMeta">9 years of experience</p>
+  </div>
+
+  <div class="agentCard" data-agent="Ava Morgan" data-exp="7" data-state="Tamil Nadu" data-country="India">
+    <div class="avatar" style="background:#e6eaf0;">
+      <img src="Images/agent6.jpg" alt="Ava Morgan">
+    </div>
+    <p class="agentName">Ava Morgan</p>
+    <p class="agentMeta">7 years of experience</p>
+  </div>
+
+</div>
       </div>
 
     </div>
@@ -390,136 +426,36 @@ body{
     </div>
   </footer>
 
-  <script>
+<script>
 
-// ✅ You will add images later in assets folder
-// Example: assets/agent1.jpg, agent2.jpg ...
-const AGENTS = [
-  { id:1, name:"Ethan Carter", years:10, city:"Chennai", state:"Tamil Nadu", country:"India", phone:"+91 98765 43210", email:"ethan@findhome.com", img:"images/agent1.jpg", bg:"#e5e7eb" },
-  { id:2, name:"Sophia Bennett", years:8,  city:"Bengaluru", state:"Karnataka", country:"India", phone:"+91 91234 56789", email:"sophia@findhome.com", img:"images/agent2.jpg", bg:"#f7c3a6" },
-  { id:3, name:"Liam Harper", years:12, city:"Kochi", state:"Kerala", country:"India", phone:"+91 99887 76655", email:"liam@findhome.com", img:"images/agent3.jpg", bg:"#f6e5c7" },
-  { id:4, name:"Olivia Hayes", years:6,  city:"Hyderabad", state:"Telangana", country:"India", phone:"+91 90909 80808", email:"olivia@findhome.com", img:"images/agent4.jpg", bg:"#f6b9a9" },
-  { id:5, name:"Noah Foster", years:9,  city:"Mumbai", state:"Maharashtra", country:"India", phone:"+91 90000 12345", email:"noah@findhome.com", img:"images/agent5.jpg", bg:"#f1e3cf" },
-  { id:6, name:"Ava Morgan", years:7,  city:"Coimbatore", state:"Tamil Nadu", country:"India", phone:"+91 95555 44433", email:"ava@findhome.com", img:"images/agent6.jpg", bg:"#e6eaf0" },
-];
+  document.querySelectorAll(".agentCard").forEach(card => {
+    card.addEventListener("click", () => {
+      // input auto fill
+      document.getElementById("agentName").value = card.dataset.agent || "";
+      document.getElementById("stateSelect").value = card.dataset.state || "";
+      document.getElementById("countrySelect").value = card.dataset.country || "";
 
-const globalSearch = document.getElementById("globalSearch");
-const agentName = document.getElementById("agentName");
-const stateSelect = document.getElementById("stateSelect");
-const countrySelect = document.getElementById("countrySelect");
-
-const agentsRow = document.getElementById("agentsRow");
-const resultsInfo = document.getElementById("resultsInfo");
-const detailsBody = document.getElementById("detailsBody");
-
-let selectedId = null;
-let autofilledOnce = false;
-
-function norm(s){ return (s || "").toLowerCase().trim(); }
-
-function renderAgents(list){
-  agentsRow.innerHTML = "";
-
-  list.forEach(a => {
-    const card = document.createElement("div");
-    card.className = "agentCard" + (a.id === selectedId ? " active" : "");
-    card.setAttribute("data-id", a.id);
-
-    // if image missing, fallback to colored circle with initials
-    const initials = a.name.split(" ").map(x => x[0]).slice(0,2).join("");
-
-    card.innerHTML = `
-      <div class="avatar" style="background:${a.bg}">
-        <img src="${a.img}" alt="${a.name}" onerror="this.remove(); this.parentElement.textContent='${initials}'; this.parentElement.style.fontWeight='800'; this.parentElement.style.color='#111827';">
-      </div>
-      <p class="agentName">${a.name}</p>
-      <p class="agentMeta">${a.years} years of experience</p>
-    `;
-
-    card.addEventListener("click", () => selectAgent(a.id));
-    agentsRow.appendChild(card);
+      // optional: highlight active
+      document.querySelectorAll(".agentCard").forEach(c => c.classList.remove("active"));
+      card.classList.add("active");
+    });
   });
 
-  resultsInfo.textContent = `Showing ${list.length} agent(s).`;
-}
-
-function selectAgent(id){
-  selectedId = id;
-  const a = AGENTS.find(x => x.id === id);
-
-  // fill inputs (auto fill)
-  agentName.value = a.name;
-  stateSelect.value = a.state;
-  countrySelect.value = a.country;
-
-  // show details
-  detailsBody.innerHTML = `
-    <div><strong>Name:</strong> ${a.name}</div>
-    <div><strong>Experience:</strong> ${a.years} years</div>
-    <div><strong>Location:</strong> ${a.city}, ${a.state}, ${a.country}</div>
-    <div><strong>Phone:</strong> ${a.phone}</div>
-    <div><strong>Email:</strong> ${a.email}</div>
-  `;
-
-  applySearch(); // re-render to show active border
-}
-
-function applySearch(){
-  const q = norm(globalSearch.value || agentName.value);
-
-  const filtered = AGENTS.filter(a => {
-    if(!q) return true;
-    return (
-      norm(a.name).includes(q) ||
-      norm(a.city).includes(q) ||
-      norm(a.state).includes(q) ||
-      norm(a.country).includes(q)
-    );
-  });
-
-  renderAgents(filtered);
-
-  // if selected agent is not in filtered list, clear active highlight
-  const stillExists = filtered.some(x => x.id === selectedId);
-  if(!stillExists) selectedId = null;
-}
-
-function autoFillInputsOnce(){
-  if(autofilledOnce) return;
-  // auto fill first agent as demo
-  selectAgent(AGENTS[0].id);
-  autofilledOnce = true;
-}
-
-// Events
-globalSearch.addEventListener("input", applySearch);
-agentName.addEventListener("input", applySearch);
-
-// click/focus auto fill
-agentName.addEventListener("focus", autoFillInputsOnce);
-agentName.addEventListener("click", autoFillInputsOnce);
-
-// dropdown change -> show matching agents by location
-stateSelect.addEventListener("change", () => {
-  const st = stateSelect.value;
-  const ct = countrySelect.value;
-
-  const filtered = AGENTS.filter(a => {
-    const okState = st ? a.state === st : true;
-    const okCountry = ct ? a.country === ct : true;
-    return okState && okCountry;
-  });
-
-  selectedId = null;
-  renderAgents(filtered);
-  resultsInfo.textContent = st || ct ? `Filtered by location.` : `Showing ${filtered.length} agent(s).`;
-});
-
-countrySelect.addEventListener("change", () => stateSelect.dispatchEvent(new Event("change")));
-
-// init
-renderAgents(AGENTS);
-resultsInfo.textContent = `Showing ${AGENTS.length} agent(s).`;
-  </script>
+  // global search (optional)
+  const globalSearch = document.getElementById("globalSearch");
+  if(globalSearch){
+    globalSearch.addEventListener("input", () => {
+      const q = globalSearch.value.toLowerCase().trim();
+      document.querySelectorAll(".agentCard").forEach(card => {
+        const name = (card.dataset.agent || "").toLowerCase();
+        const st = (card.dataset.state || "").toLowerCase();
+        const ct = (card.dataset.country || "").toLowerCase();
+        const show = !q || name.includes(q) || st.includes(q) || ct.includes(q);
+        card.style.display = show ? "" : "none";
+      });
+    });
+  }
+</script>
+</script>
 </body>
 </html>
